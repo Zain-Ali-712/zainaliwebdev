@@ -156,7 +156,7 @@ export function Hero() {
               src="/img/zain-cut.webp"
               alt="Zain Ali"
               fill
-              priority
+              preload
               sizes="(max-width: 768px) 70vw, 30vw"
               className="object-contain object-bottom drop-shadow-[0_30px_40px_rgb(11_12_14/0.18)]"
             />

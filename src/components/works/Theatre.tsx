@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Project } from "@/content/projects";
 import type { TheatreStore } from "./store";
+import { variant } from "@/lib/imageLoader";
 
 const R = 9.5; // ring radius
 const PANEL_W = 5.6;
@@ -31,46 +32,15 @@ function seeded(seed: number) {
     return (s - 1) / 2147483646;
   };
 }
-function useMediaTexture(p: Project, index: number, store: TheatreStore) {
-  const { tex, video } = useMemo(() => {
-    if (p.media.loop) {
-      const v = document.createElement("video");
-      v.src = p.media.loop;
-      v.crossOrigin = "anonymous";
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.preload = "auto";
-      v.poster = p.media.poster;
-      const t = new THREE.VideoTexture(v);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.minFilter = THREE.LinearFilter;
-      t.generateMipmaps = false;
-      return { tex: mirror(t), video: v };
-    }
-    const t = new THREE.TextureLoader().load(p.media.poster || p.media.screens[0]);
+/** Hero screenshot as a texture: a pre-built ~35 KB WebP, no video. */
+function useMediaTexture(p: Project) {
+  const tex = useMemo(() => {
+    const t = new THREE.TextureLoader().load(variant(p.media.poster || p.media.screens[0], 960));
     t.colorSpace = THREE.SRGBColorSpace;
-    return { tex: mirror(t), video: null as HTMLVideoElement | null };
+    t.anisotropy = 4;
+    return mirror(t);
   }, [p]);
-  const videoRef = useRef(video);
-
-  useEffect(() => () => {
-    video?.pause();
-    video?.removeAttribute("src");
-    video?.load();
-    tex.dispose();
-  }, [tex, video]);
-
-  // only the front panel (and its neighbours, paused) decode video
-  useFrame(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const d = Math.abs(store.active - index);
-    if (d < 0.6 && store.visible) {
-      if (video.paused) video.play().catch(() => {});
-    } else if (!video.paused) video.pause();
-    if (d < 1.6 && video.preload !== "auto") video.preload = "auto";
-  });
+  useEffect(() => () => tex.dispose(), [tex]);
   return tex;
 }
 
@@ -79,7 +49,7 @@ function Panel({ p, index, step, store, onOpen }: { p: Project; index: number; s
   const group = useRef<THREE.Group>(null);
   const mat = useRef<THREE.MeshBasicMaterial>(null);
   const frame = useRef<THREE.MeshBasicMaterial>(null);
-  const tex = useMediaTexture(p, index, store);
+  const tex = useMediaTexture(p);
 
   const geo = useMemo(() => {
     const g = new THREE.CylinderGeometry(R, R, PANEL_H, 64, 1, true, Math.PI - ARC / 2, ARC);

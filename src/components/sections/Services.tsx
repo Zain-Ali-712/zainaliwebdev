@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Shot } from "../Shot";
 import { services } from "@/content/site";
 import { Marquee } from "../Marquee";
 import { FadeUp } from "../Reveal";
@@ -49,10 +49,9 @@ function Row({ s, i }: { s: (typeof services)[number]; i: number }) {
           </div>
         </div>
         <div className="relative h-[150px] w-full shrink-0 overflow-hidden rounded-[999px] bg-paper-2 max-md:rounded-[22px] md:w-[min(36vw,420px)] md:transition-[width] md:duration-700 md:group-hover:w-[min(40vw,470px)]">
-          <Image
+          <Shot
             src={s.image}
             alt=""
-            fill
             sizes="(max-width: 768px) 92vw, 40vw"
             className="scale-[1.06] object-cover object-top transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-100"
           />

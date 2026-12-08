@@ -1,29 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { Shot } from "../Shot";
 
-/** Small screens, low-power devices and reduced motion: sticky stacking cards with autoplaying loops. */
+/** Small screens, low-power devices and reduced motion: sticky stacking cards with hero screenshots. */
 export function WorkCards({ projects }: { projects: Project[] }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current!;
-    const videos = el.querySelectorAll<HTMLVideoElement>("video");
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting && !prefersReducedMotion()) v.play().catch(() => {});
-          else v.pause();
-        }),
-      { threshold: 0.4 },
-    );
-    videos.forEach((v) => io.observe(v));
-
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
       const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
@@ -37,10 +25,7 @@ export function WorkCards({ projects }: { projects: Project[] }) {
         });
       });
     }, el);
-    return () => {
-      io.disconnect();
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -55,11 +40,9 @@ export function WorkCards({ projects }: { projects: Project[] }) {
             <div key={p.slug} data-stack-card className="sticky" style={{ top: `${76 + i * 8}px` }}>
               <Link href={`/work/${p.slug}`} className="card-dark block origin-top overflow-hidden p-3" data-cursor="view">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] bg-ink-3">
-                  {p.media.loopSm ? (
-                    <video src={p.media.loopSm} poster={p.media.poster} muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
-                  ) : p.media.poster ? (
-                    <Image src={p.media.poster} alt={`${p.title} screenshot`} fill sizes="92vw" className="object-cover object-top" />
-                  ) : null}
+                  {p.media.poster && (
+                    <Shot src={p.media.poster} alt={`${p.title} screenshot`} sizes="92vw" preload={i === 0} className="object-cover object-top" />
+                  )}
                   <span className="mono absolute left-3 top-3 rounded-sm bg-lime px-1.5 py-0.5 text-ink">{p.category}</span>
                 </div>
                 <div className="flex items-end justify-between gap-4 px-2 pb-2 pt-4">

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getProject, projects } from "@/content/projects";
 import { Footer } from "@/components/Footer";
+import { Shot } from "@/components/Shot";
 import { CaseHero, Gallery, NextProject } from "@/components/case/CaseParts";
 import { FadeUp, SplitReveal } from "@/components/Reveal";
 
@@ -119,7 +119,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
             <FadeUp as="div" stagger={0.1} className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-8">
               {p.media.mobile.map((src, k) => (
                 <div key={src} className={`relative aspect-[390/844] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_-30px_rgb(11_12_14/0.6)] ring-[6px] ring-ink ${k === 1 ? "sm:translate-y-12" : ""} ${k === 2 ? "hidden sm:block" : ""}`}>
-                  <Image src={src} alt={`${p.title} on mobile, screen ${k + 1}`} fill sizes="(max-width:640px) 46vw, 30vw" className="object-cover object-top" />
+                  <Shot src={src} alt={`${p.title} on mobile, screen ${k + 1}`} sizes="(max-width:640px) 46vw, 30vw" className="object-cover object-top" />
                 </div>
               ))}
             </FadeUp>

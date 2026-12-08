@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/projects";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { ProjectCover } from "../ProjectCover";
+import { Shot } from "../Shot";
 import { SplitReveal } from "../Reveal";
 
 export function CaseHero({ p }: { p: Project }) {
@@ -35,11 +35,7 @@ export function CaseHero({ p }: { p: Project }) {
       </div>
       <div data-case-media className="relative aspect-[16/10] w-full overflow-hidden bg-ink-3 md:aspect-[16/8]">
         <div className="absolute inset-0 -top-[8%] h-[116%]">
-          {p.media.loop ? (
-            <video src={p.media.loop} poster={p.media.poster} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-          ) : (
-            <ProjectCover p={p} sizes="100vw" />
-          )}
+          <ProjectCover p={p} sizes="100vw" preload />
         </div>
       </div>
     </section>
@@ -72,7 +68,7 @@ export function Gallery({ p }: { p: Project }) {
             {p.media.screens.map((src, k) => (
               <figure key={src} className="w-[82vw] shrink-0 sm:w-[64vw] min-[900px]:w-[52vw]">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-ink-3 ring-1 ring-paper/10">
-                  <Image src={src} alt={`${p.title}, screen ${k + 1}`} fill sizes="(max-width:900px) 82vw, 52vw" className="object-cover object-top" />
+                  <Shot src={src} alt={`${p.title}, screen ${k + 1}`} sizes="(max-width:900px) 82vw, 52vw" eager className="object-cover object-top" />
                 </div>
                 <figcaption className="mono mt-3 text-paper/40">{String(k + 1).padStart(2, "0")}</figcaption>
               </figure>

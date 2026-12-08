@@ -103,7 +103,7 @@ export function Contact() {
             <div className="card-dark mt-8 flex max-w-[480px] items-end gap-5 p-4 pt-0">
               <div className="relative -mt-6 h-[132px] w-[104px] shrink-0 overflow-hidden rounded-b-[10px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/img/zain-cut.webp" alt="" className="h-full w-full object-contain object-bottom" loading="lazy" />
+                <img src="/img/zain-cut-480.webp" alt="" className="h-full w-full object-contain object-bottom" loading="lazy" />
               </div>
               <div className="min-w-0 pb-1">
                 <p className="condensed text-[19px] font-[800] leading-none">Zain Ali</p>

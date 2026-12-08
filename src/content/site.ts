@@ -48,25 +48,25 @@ export const services = [
     no: "01",
     title: "UI/UX & Web Design",
     tags: ["Wireframes", "Design systems", "Brand-true UI"],
-    image: "/work/health-n-goodness/d-0.jpg",
+    image: "/work/health-n-goodness/d-0.webp",
   },
   {
     no: "02",
     title: "Web Development",
     tags: ["Next.js", "React", "Motion & GSAP"],
-    image: "/work/four/d-0.jpg",
+    image: "/work/four/d-0.webp",
   },
   {
     no: "03",
     title: "Web Apps & Dashboards",
     tags: ["Full stack", "Auth & roles", "MongoDB · Supabase"],
-    image: "/work/trackme/dashboard.jpg",
+    image: "/work/trackme/dashboard.webp",
   },
   {
     no: "04",
     title: "Booking, Ordering & Real-time",
     tags: ["Carts & checkout", "Booking flows", "Socket.io chat"],
-    image: "/work/tamp-and-tide/d-0.jpg",
+    image: "/work/tamp-and-tide/d-0.webp",
   },
 ];
 
@@ -111,7 +111,7 @@ export const journey = [
 ];
 
 export const reels = [
-  { title: "Hello, I'm Zain", src: "/reels/hello-zain.mp4", poster: "/reels/hello-zain.jpg" },
-  { title: "How I build a website", src: "/reels/how-i-build.mp4", poster: "/reels/how-i-build.jpg" },
-  { title: "5 things every business website needs", src: "/reels/website-tips.mp4", poster: "/reels/website-tips.jpg" },
+  { title: "Hello, I'm Zain", src: "/reels/hello-zain.mp4", poster: "/reels/hello-zain.webp" },
+  { title: "How I build a website", src: "/reels/how-i-build.mp4", poster: "/reels/how-i-build.webp" },
+  { title: "5 things every business website needs", src: "/reels/website-tips.mp4", poster: "/reels/website-tips.webp" },
 ];

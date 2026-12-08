@@ -24,21 +24,18 @@ export type Project = {
   hidden?: boolean;
   /** Left out of the index list and the /work grid. */
   inIndex?: boolean;
+  /** Pre-built WebP screenshots only (no video). `poster` is the hero shot used everywhere as the cover. */
   media: {
     poster: string;
-    loop?: string;
-    loopSm?: string;
     screens: string[];
     mobile?: string[];
   };
 };
 
 const shots = (slug: string, d = 6, m = 3) => ({
-  poster: `/work/${slug}/poster.jpg`,
-  loop: `/work/${slug}/loop.mp4`,
-  loopSm: `/work/${slug}/loop-sm.mp4`,
-  screens: Array.from({ length: d }, (_, i) => `/work/${slug}/d-${i}.jpg`),
-  mobile: Array.from({ length: m }, (_, i) => `/work/${slug}/m-${i}.jpg`),
+  poster: `/work/${slug}/d-0.webp`,
+  screens: Array.from({ length: d }, (_, i) => `/work/${slug}/d-${i}.webp`),
+  mobile: Array.from({ length: m }, (_, i) => `/work/${slug}/m-${i}.webp`),
 });
 
 const pitch = (brand: string) =>
@@ -238,8 +235,8 @@ const allProjects: Project[] = [
     accent: "#0E5A3A",
     featured: true,
     media: {
-      poster: "/work/syncup/s-1.jpg",
-      screens: Array.from({ length: 8 }, (_, i) => `/work/syncup/s-${i + 1}.jpg`),
+      poster: "/work/syncup/s-1.webp",
+      screens: Array.from({ length: 8 }, (_, i) => `/work/syncup/s-${i + 1}.webp`),
     },
   },
   {
@@ -321,7 +318,7 @@ const allProjects: Project[] = [
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "Calendly"],
     accent: "#FF5A1F",
-    media: { poster: "/work/trackme/dashboard.jpg", screens: ["/work/trackme/dashboard.jpg", "/work/trackme/analytics.jpg"] },
+    media: { poster: "/work/trackme/dashboard.webp", screens: ["/work/trackme/dashboard.webp", "/work/trackme/analytics.webp"] },
   },
   {
     slug: "chance4change",
@@ -335,7 +332,7 @@ const allProjects: Project[] = [
     built: ["Pet listings and profiles", "Adoption and fostering journeys", "Promo creatives for social"],
     stack: ["Next.js", "TypeScript", "Tailwind"],
     accent: "#E8915A",
-    media: { poster: "/work/chance4change/cover.jpg", screens: ["/work/chance4change/cover.jpg", "/work/chance4change/s-2.jpg"] },
+    media: { poster: "/work/chance4change/cover.webp", screens: ["/work/chance4change/cover.webp", "/work/chance4change/s-2.webp"] },
   },
   {
     slug: "care-rcm",
@@ -383,7 +380,7 @@ const allProjects: Project[] = [
     built: ["Listing-led home page", "Agent story and contact"],
     stack: ["Next.js", "TypeScript", "Tailwind"],
     accent: "#B08D57",
-    media: { poster: "/work/property-brokers/cover.jpg", screens: ["/work/property-brokers/cover.jpg", "/work/property-brokers/s-2.jpg", "/work/property-brokers/s-3.jpg"] },
+    media: { poster: "/work/property-brokers/cover.webp", screens: ["/work/property-brokers/cover.webp", "/work/property-brokers/s-2.webp", "/work/property-brokers/s-3.webp"] },
   },
   {
     slug: "kamilla-norman",
@@ -399,7 +396,7 @@ const allProjects: Project[] = [
     built: ["Story-led home page", "Programmes and booking enquiries"],
     stack: ["Next.js", "Node.js"],
     accent: "#6F8FA8",
-    media: { poster: "/work/kamilla-norman/cover.jpg", screens: ["/work/kamilla-norman/cover.jpg"] },
+    media: { poster: "/work/kamilla-norman/cover.webp", screens: ["/work/kamilla-norman/cover.webp"] },
   },
   {
     slug: "interiors",

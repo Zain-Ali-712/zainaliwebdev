@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { featured, type Project } from "@/content/projects";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { createStore } from "../works/store";
+import { variant } from "@/lib/imageLoader";
 import { WorkCards } from "../works/WorkCards";
 import { Magnetic } from "../Magnetic";
 import { useLenis } from "../SmoothScroll";
@@ -273,7 +274,7 @@ function Screening({ projects, tier }: { projects: Project[]; tier: Tier }) {
             >
               {pr.media.poster && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={pr.media.screens[0] ?? pr.media.poster} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
+                <img src={variant(pr.media.poster || pr.media.screens[0], 480)} alt="" decoding="async" className="h-full w-full object-cover object-top" loading="lazy" />
               )}
             </div>
           );

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Zain Ali · Full Stack Developer & UI/UX Designer",
     description: "Websites and web apps, designed and built end to end.",
     type: "website",
-    images: [{ url: "/work/four/d-0.jpg", width: 1440, height: 900 }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
 };
 
