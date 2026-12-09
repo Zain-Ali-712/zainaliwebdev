@@ -258,7 +258,7 @@ const allProjects: Project[] = [
     repo: "https://github.com/SMAbbasHussain/SyncWave",
     accent: "#5B6CFF",
     featured: true,
-    media: shots("syncwave"),
+    media: shots("syncwave", 1, 1),
   },
   {
     slug: "seven-sides",
